@@ -1,12 +1,12 @@
-/* Made by Anya. Layout: single column on phones, two columns from 760px. Warm coral on warm white, deep green. */
+/* Made by Anya. Layout: single column on phones, two columns from 760px. Sunflower yellow on warm white, deep green. */
 :root {
   --bg: #fffaf7;
   --surface: #ffffff;
   --ink: #1f2a23;
   --muted: #5b685f;
   --line: #e8e0d8;
-  --accent: #e4572e;
-  --accent-ink: #ffffff;
+  --accent: #f2b705;
+  --accent-ink: #1f2a23;
   --brand: #2f5d46;
   --brand-soft: #e5efe8;
   --panel: #1f4a36;
@@ -23,7 +23,7 @@
     --ink: #eef5f0;
     --muted: #a9b9ae;
     --line: #2b3a31;
-    --accent: #ff7a52;
+    --accent: #f7c82e;
     --accent-ink: #131b16;
     --brand: #9fd3b0;
     --brand-soft: #213329;
@@ -36,7 +36,7 @@
   --ink: #eef5f0;
   --muted: #a9b9ae;
   --line: #2b3a31;
-  --accent: #ff7a52;
+  --accent: #f7c82e;
   --accent-ink: #131b16;
   --brand: #9fd3b0;
   --brand-soft: #213329;
@@ -58,7 +58,7 @@ body {
 img, svg { max-width: 100%; display: block; }
 a { color: var(--brand); }
 a:focus-visible, summary:focus-visible, .btn:focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--brand);
   outline-offset: 3px;
 }
 h1, h2, h3 {
@@ -80,7 +80,7 @@ section { padding: 3.5rem 0; }
 .site-head { padding: 1rem 0; }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .logo { font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: var(--ink); text-decoration: none; }
-.logo span { color: var(--accent); }
+.logo span { background: linear-gradient(transparent 58%, var(--accent) 58%); }
 .site-head nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
 .site-head nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
 .site-head nav a:hover { text-decoration: underline; }
