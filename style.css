@@ -1,45 +1,45 @@
-/* Made by Anya. Layout: single column on phones, two columns from 760px. Warm coral on warm white, restrained plum. */
+/* Made by Anya. Layout: single column on phones, two columns from 760px. Warm coral on warm white, deep green. */
 :root {
   --bg: #fffaf7;
   --surface: #ffffff;
-  --ink: #2b2030;
-  --muted: #6d6270;
-  --line: #eadfd9;
+  --ink: #1f2a23;
+  --muted: #5b685f;
+  --line: #e8e0d8;
   --accent: #e4572e;
   --accent-ink: #ffffff;
-  --plum: #5a3d86;
-  --plum-soft: #efe9f7;
-  --panel: #4a3070;
+  --brand: #2f5d46;
+  --brand-soft: #e5efe8;
+  --panel: #1f4a36;
   --on-panel: #fff8f4;
-  --on-panel-soft: #efe9f7;
+  --on-panel-soft: #e3efe7;
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "DM Sans", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #1d1620;
-    --surface: #271e2b;
-    --ink: #f6eef1;
-    --muted: #b9adbd;
-    --line: #3b2f40;
+    --bg: #131b16;
+    --surface: #1b2620;
+    --ink: #eef5f0;
+    --muted: #a9b9ae;
+    --line: #2b3a31;
     --accent: #ff7a52;
-    --accent-ink: #1d1620;
-    --plum: #c7b0f0;
-    --plum-soft: #32263f;
+    --accent-ink: #131b16;
+    --brand: #9fd3b0;
+    --brand-soft: #213329;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #1d1620;
-  --surface: #271e2b;
-  --ink: #f6eef1;
-  --muted: #b9adbd;
-  --line: #3b2f40;
+  --bg: #131b16;
+  --surface: #1b2620;
+  --ink: #eef5f0;
+  --muted: #a9b9ae;
+  --line: #2b3a31;
   --accent: #ff7a52;
-  --accent-ink: #1d1620;
-  --plum: #c7b0f0;
-  --plum-soft: #32263f;
+  --accent-ink: #131b16;
+  --brand: #9fd3b0;
+  --brand-soft: #213329;
   color-scheme: dark;
 }
 
@@ -56,7 +56,7 @@ body {
   line-height: 1.6;
 }
 img, svg { max-width: 100%; display: block; }
-a { color: var(--plum); }
+a { color: var(--brand); }
 a:focus-visible, summary:focus-visible, .btn:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
@@ -88,7 +88,7 @@ section { padding: 3.5rem 0; }
 /* hero */
 .hero { padding: 2rem 0 3.5rem; }
 .hero .wrap { display: grid; gap: 2.5rem; align-items: center; }
-.eyebrow { color: var(--plum); font-weight: 700; font-size: 1rem; margin-bottom: 0.75rem; }
+.eyebrow { color: var(--brand); font-weight: 700; font-size: 1rem; margin-bottom: 0.75rem; }
 .lede { font-size: 1.2rem; color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 .btn {
@@ -103,16 +103,16 @@ section { padding: 3.5rem 0; }
 /* Anya portrait placeholder: swap the inner svg for an <img> when the real image exists */
 .portrait {
   aspect-ratio: 4 / 5; border-radius: 1.25rem; overflow: hidden;
-  background: linear-gradient(160deg, var(--plum-soft), var(--bg));
+  background: linear-gradient(160deg, var(--brand-soft), var(--bg));
   border: 1px solid var(--line);
   display: grid; place-items: center; max-width: 22rem; width: 100%; margin-inline: auto;
 }
-.portrait svg { width: 55%; color: var(--plum); opacity: 0.55; }
+.portrait svg { width: 55%; color: var(--brand); opacity: 0.55; }
 
 /* samples */
 .samples { display: grid; gap: 1rem; margin-top: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
 .sample { border: 2px dashed var(--line); border-radius: 1rem; background: var(--surface); padding: 1rem; display: grid; gap: 0.75rem; align-content: start; }
-.sample .frame { border-radius: 0.6rem; background: var(--plum-soft); display: grid; place-items: center; color: var(--plum); font-weight: 700; text-align: center; padding: 1rem; }
+.sample .frame { border-radius: 0.6rem; background: var(--brand-soft); display: grid; place-items: center; color: var(--brand); font-weight: 700; text-align: center; padding: 1rem; }
 .sample .tall { aspect-ratio: 9 / 16; max-height: 22rem; }
 .sample .square { aspect-ratio: 1 / 1; }
 .sample p { margin: 0; color: var(--muted); font-size: 0.95rem; }
@@ -131,7 +131,7 @@ section { padding: 3.5rem 0; }
 .steps li { counter-increment: step; display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.9rem; align-items: start; }
 .steps li::before {
   content: counter(step); display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
-  border-radius: 50%; background: var(--plum); color: var(--bg); font-weight: 800;
+  border-radius: 50%; background: var(--brand); color: var(--bg); font-weight: 800;
 }
 .steps strong { display: block; }
 
