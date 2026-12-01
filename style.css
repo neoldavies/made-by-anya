@@ -68,7 +68,7 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); letter-spacing: -0.02em; }
-h2 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.7rem, 4.5vw, 2.5rem); letter-spacing: -0.01em; }
 h3 { font-size: 1.2rem; }
 p { margin: 0 0 1em; max-width: 65ch; }
 
@@ -96,6 +96,7 @@ section { padding: 3.5rem 0; }
   font: inherit; font-weight: 500; color: var(--ink); background: transparent;
   border: 1px solid var(--line); border-radius: 50%; width: 2.5rem; height: 2.5rem; display: inline-grid; place-items: center; padding: 0; cursor: pointer;
 }
+.theme-btn svg[hidden] { display: none; }
 .theme-btn:hover { border-color: var(--brand); }
 .theme-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .theme-btn:active { transform: translateY(1px); }
@@ -108,7 +109,7 @@ section { padding: 3.5rem 0; }
 .lede { font-size: 1.2rem; color: var(--muted); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 .btn {
-  display: inline-block; padding: 0.8rem 1.4rem; border-radius: 0.6rem;
+  display: inline-block; padding: 0.65rem 1.3rem; border-radius: 0.6rem;
   font-weight: 700; text-decoration: none; border: 2px solid var(--accent);
   background: var(--accent); color: var(--accent-ink);
 }
@@ -163,11 +164,15 @@ details p { margin: 0.75rem 0 0; color: var(--muted); }
 .site-foot p { margin-bottom: 0.5rem; }
 
 @media (max-width: 759px) {
-  .site-head .wrap { row-gap: 0.25rem; }
-  .site-head nav { width: 100%; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 1rem; align-items: center; }
+  .site-head .wrap { row-gap: 0.25rem; flex-wrap: wrap; }
+  .logo { order: 1; }
+  .theme-btn { order: 2; }
+  .site-head nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; gap: 0.8rem; font-size: 0.95rem; align-items: center; }
   .logo img { height: 2.25rem; }
+  .sample .tall { width: min(100%, 12.4rem); margin-inline: auto; }
 }
 @media (min-width: 760px) {
+  .site-head nav { margin-left: auto; margin-right: 0.75rem; }
   html { scroll-padding-top: 5.5rem; }
   .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
   .plans { grid-template-columns: 1fr 1fr; }
