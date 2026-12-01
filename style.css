@@ -9,6 +9,9 @@
   --accent-ink: #ffffff;
   --plum: #5a3d86;
   --plum-soft: #efe9f7;
+  --panel: #4a3070;
+  --on-panel: #fff8f4;
+  --on-panel-soft: #efe9f7;
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "DM Sans", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
@@ -41,10 +44,11 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--body);
@@ -70,7 +74,7 @@ p { margin: 0 0 1em; max-width: 65ch; }
 
 .wrap { width: min(100% - 2rem, 62rem); margin-inline: auto; }
 section { padding: 3.5rem 0; }
-.band { background: var(--surface); border-block: 1px solid var(--line); }
+.band { background: var(--surface); color: var(--ink); border-block: 1px solid var(--line); }
 
 /* header */
 .site-head { padding: 1rem 0; }
@@ -94,6 +98,7 @@ section { padding: 3.5rem 0; }
 }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn:hover { filter: brightness(0.95); }
+.btn:active { transform: translateY(1px); filter: brightness(0.9); }
 
 /* Anya portrait placeholder: swap the inner svg for an <img> when the real image exists */
 .portrait {
@@ -136,15 +141,15 @@ summary { cursor: pointer; font-weight: 700; }
 details p { margin: 0.75rem 0 0; color: var(--muted); }
 
 /* contact + footer */
-.contact-box { background: #4a3070; color: #fff; border-radius: 1.25rem; padding: 2rem 1.5rem; }
-.contact-box h2 { color: #fff; }
-.contact-box a { color: #fff; font-weight: 700; }
-.contact-box p { color: #efe9f7; }
+.contact-box { background: var(--panel); color: var(--on-panel); border-radius: 1.25rem; padding: 2rem 1.5rem; }
+.contact-box h2 { color: var(--on-panel); }
+.contact-box a { color: var(--on-panel); font-weight: 700; }
+.contact-box p { color: var(--on-panel-soft); }
 .site-foot { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.92rem; }
 .site-foot p { margin-bottom: 0.5rem; }
 
 @media (min-width: 760px) {
-  .hero .wrap { grid-template-columns: 1.3fr 1fr; }
+  .hero .wrap { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
   .plans { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
   section { padding: 4.5rem 0; }
