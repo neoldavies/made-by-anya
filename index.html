@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <script>
   try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
@@ -17,7 +19,10 @@
 
 <header class="site-head">
   <div class="wrap">
-    <a class="logo" href="#top">Made by <span>Anya</span></a>
+    <a class="logo" href="#top" aria-label="Made by Anya, home">
+      <img class="logo-light" src="assets/logo-light.png" alt="Made by Anya" width="900" height="313">
+      <img class="logo-dark" src="assets/logo-dark.png" alt="" width="900" height="279" aria-hidden="true">
+    </a>
     <nav aria-label="Main">
       <a href="#samples">Samples</a>
       <a href="#prices">Prices</a>

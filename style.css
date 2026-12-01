@@ -80,7 +80,15 @@ section { padding: 3.5rem 0; }
 .site-head { padding: 1rem 0; }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .logo { font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: var(--ink); text-decoration: none; }
-.logo span { background: linear-gradient(transparent 58%, var(--accent) 58%); }
+.logo { display: block; line-height: 0; }
+.logo img { height: 3rem; width: auto; }
+.logo-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-light { display: none; }
+  :root:not([data-theme="light"]) .logo-dark { display: block; }
+}
+:root[data-theme="dark"] .logo-light { display: none; }
+:root[data-theme="dark"] .logo-dark { display: block; }
 .site-head nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
 .site-head nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
 .site-head nav a:hover { text-decoration: underline; }
