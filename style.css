@@ -1,0 +1,152 @@
+/* Made by Anya. Layout: single column on phones, two columns from 760px. Warm coral on warm white, restrained plum. */
+:root {
+  --bg: #fffaf7;
+  --surface: #ffffff;
+  --ink: #2b2030;
+  --muted: #6d6270;
+  --line: #eadfd9;
+  --accent: #e4572e;
+  --accent-ink: #ffffff;
+  --plum: #5a3d86;
+  --plum-soft: #efe9f7;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1d1620;
+    --surface: #271e2b;
+    --ink: #f6eef1;
+    --muted: #b9adbd;
+    --line: #3b2f40;
+    --accent: #ff7a52;
+    --accent-ink: #1d1620;
+    --plum: #c7b0f0;
+    --plum-soft: #32263f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1d1620;
+  --surface: #271e2b;
+  --ink: #f6eef1;
+  --muted: #b9adbd;
+  --line: #3b2f40;
+  --accent: #ff7a52;
+  --accent-ink: #1d1620;
+  --plum: #c7b0f0;
+  --plum-soft: #32263f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: var(--plum); }
+a:focus-visible, summary:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+h1, h2, h3 {
+  font-family: var(--display);
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); letter-spacing: -0.01em; }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; max-width: 65ch; }
+
+.wrap { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+section { padding: 3.5rem 0; }
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+
+/* header */
+.site-head { padding: 1rem 0; }
+.site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.logo { font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: var(--ink); text-decoration: none; }
+.logo span { color: var(--accent); }
+.site-head nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.site-head nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+.site-head nav a:hover { text-decoration: underline; }
+
+/* hero */
+.hero { padding: 2rem 0 3.5rem; }
+.hero .wrap { display: grid; gap: 2.5rem; align-items: center; }
+.eyebrow { color: var(--plum); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.85rem; margin-bottom: 0.75rem; }
+.lede { font-size: 1.2rem; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.btn {
+  display: inline-block; padding: 0.8rem 1.4rem; border-radius: 0.6rem;
+  font-weight: 700; text-decoration: none; border: 2px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink);
+}
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn:hover { filter: brightness(0.95); }
+
+/* Anya portrait placeholder: swap the inner svg for an <img> when the real image exists */
+.portrait {
+  aspect-ratio: 4 / 5; border-radius: 1.25rem; overflow: hidden;
+  background: linear-gradient(160deg, var(--plum-soft), var(--bg));
+  border: 1px solid var(--line);
+  display: grid; place-items: center; max-width: 22rem; width: 100%; margin-inline: auto;
+}
+.portrait svg { width: 55%; color: var(--plum); opacity: 0.55; }
+
+/* samples */
+.samples { display: grid; gap: 1rem; margin-top: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.sample { border: 2px dashed var(--line); border-radius: 1rem; background: var(--surface); padding: 1rem; display: grid; gap: 0.75rem; align-content: start; }
+.sample .frame { border-radius: 0.6rem; background: var(--plum-soft); display: grid; place-items: center; color: var(--plum); font-weight: 700; text-align: center; padding: 1rem; }
+.sample .tall { aspect-ratio: 9 / 16; max-height: 22rem; }
+.sample .square { aspect-ratio: 1 / 1; }
+.sample p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* pricing */
+.plans { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.plan { background: var(--bg); border: 1px solid var(--line); border-radius: 1rem; padding: 1.5rem; }
+.plan.main { border: 2px solid var(--accent); }
+.price { font-family: var(--display); font-size: 2.4rem; font-weight: 800; margin: 0.25rem 0 0.75rem; font-variant-numeric: tabular-nums; }
+.plan ul { margin: 0; padding-left: 1.2rem; }
+.plan li { margin-bottom: 0.35rem; }
+.note { color: var(--muted); font-size: 0.95rem; margin-top: 1.25rem; }
+
+/* steps */
+.steps { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.9rem; align-items: start; }
+.steps li::before {
+  content: counter(step); display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+  border-radius: 50%; background: var(--plum); color: var(--bg); font-weight: 800;
+}
+.steps strong { display: block; }
+
+/* faq */
+details { border-bottom: 1px solid var(--line); padding: 1rem 0; max-width: 46rem; }
+summary { cursor: pointer; font-weight: 700; }
+details p { margin: 0.75rem 0 0; color: var(--muted); }
+
+/* contact + footer */
+.contact-box { background: #4a3070; color: #fff; border-radius: 1.25rem; padding: 2rem 1.5rem; }
+.contact-box h2 { color: #fff; }
+.contact-box a { color: #fff; font-weight: 700; }
+.contact-box p { color: #efe9f7; }
+.site-foot { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.92rem; }
+.site-foot p { margin-bottom: 0.5rem; }
+
+@media (min-width: 760px) {
+  .hero .wrap { grid-template-columns: 1.3fr 1fr; }
+  .plans { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  section { padding: 4.5rem 0; }
+  .contact-box { padding: 3rem; }
+}
