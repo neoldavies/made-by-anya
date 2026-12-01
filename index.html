@@ -184,8 +184,8 @@
     }
     function label() {
       var dark = current() === "dark";
-      btn.querySelector(".i-moon").hidden = dark;
-      btn.querySelector(".i-sun").hidden = !dark;
+      btn.querySelector(".i-moon").toggleAttribute("hidden", dark);
+      btn.querySelector(".i-sun").toggleAttribute("hidden", !dark);
       btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
     }
     btn.addEventListener("click", function () {
